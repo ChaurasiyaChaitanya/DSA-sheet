@@ -1,0 +1,18 @@
+class Solution {
+    public int calculateScore(String word, String chars, int[] limits) {
+        int[] freq = new int[26];
+        for(int i=0; i<limits.length; i++) {
+            freq[chars.charAt(i)-'a'] = limits[i]; 
+        }
+
+        int result = 0;
+        for(int i=0; i<word.length(); i++) {
+            if(freq[word.charAt(i) - 'a'] > 0) {
+                result++;
+                freq[word.charAt(i) - 'a']--;
+            }
+        }
+
+        return result;
+    }
+}
