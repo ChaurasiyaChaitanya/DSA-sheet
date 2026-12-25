@@ -1,0 +1,15 @@
+class Solution {
+    public int countSubarrays(int[] nums) {
+        Map<Integer, Integer> map = new HashMap<>();
+        int result = 0;
+
+        for(int num : nums) {
+            if(map.containsKey(num)) {
+                result++;
+            }
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+
+        return result;
+    }
+}
