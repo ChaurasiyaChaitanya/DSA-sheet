@@ -1,0 +1,23 @@
+class Solution {
+    public int maxLevel(int x, int fastRate, int slowRate, int t) {
+        while(x < 70) {
+            if(t >= fastRate) {
+                x++;
+                t -= fastRate;
+            } else {
+                return x;
+            }
+        }
+
+        while(x >= 70 && x <= 100) {
+            if(t >= slowRate) {
+                x++;
+                t -= slowRate;
+            } else {
+                return x;
+            }
+        }
+
+        return 100;
+    }
+}

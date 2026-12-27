@@ -1,0 +1,24 @@
+class Solution {
+    public long findPermutationDifference(String s, String t) {
+        Map<Character,List<Integer>> map1 =new TreeMap<>();
+        Map<Character,List<Integer>> map2 =new TreeMap<>();
+
+        for(int i=0; i<s.length(); i++){
+            map1.computeIfAbsent(s.charAt(i), k -> new ArrayList<>()).add(i);
+            map2.computeIfAbsent(t.charAt(i), k -> new ArrayList<>()).add(i);
+        }
+
+        long result = 0;
+
+        for(char c : map1.keySet()){
+            List<Integer> list1 = map1.get(c);
+            List<Integer> list2 = map2.get(c);
+
+            for(int i=0; i<list1.size(); i++){
+                result += Math.abs(list1.get(i) - list2.get(i));
+            }
+        }
+
+        return result;
+    }
+}
